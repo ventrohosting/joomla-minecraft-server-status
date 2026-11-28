@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>MOD_VENTRO_MINECRAFT_STATUS</name>
+	<author>VentroHosting</author>
+	<creationDate>2026-11</creationDate>
+	<copyright>(C) 2026 VentroHosting</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<authorEmail>info@ventrohosting.com</authorEmail>
+	<authorUrl>https://ventrohosting.com</authorUrl>
+	<version>1.0.0</version>
+	<description>MOD_VENTRO_MINECRAFT_STATUS_XML_DESCRIPTION</description>
+	<namespace path="src">Ventrohosting\Module\MinecraftStatus</namespace>
+	<files>
+		<filename module="mod_ventro_minecraft_status">mod_ventro_minecraft_status.php</filename>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+		<folder>language</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/mod_ventro_minecraft_status.ini</language>
+		<language tag="en-GB">en-GB/mod_ventro_minecraft_status.sys.ini</language>
+		<language tag="de-DE">de-DE/mod_ventro_minecraft_status.ini</language>
+		<language tag="de-DE">de-DE/mod_ventro_minecraft_status.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field name="address" type="text" label="MOD_VENTRO_MINECRAFT_STATUS_ADDRESS" description="MOD_VENTRO_MINECRAFT_STATUS_ADDRESS_DESC" filter="string" required="true" />
+				<field name="name" type="text" label="MOD_VENTRO_MINECRAFT_STATUS_NAME" filter="string" />
+				<field name="show_motd" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_VENTRO_MINECRAFT_STATUS_MOTD" default="1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="badge" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_VENTRO_MINECRAFT_STATUS_BADGE" description="MOD_VENTRO_MINECRAFT_STATUS_BADGE_DESC" default="0">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="credit" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_VENTRO_MINECRAFT_STATUS_CREDIT" description="MOD_VENTRO_MINECRAFT_STATUS_CREDIT_DESC" default="0">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field name="cache" type="list" label="COM_MODULES_FIELD_CACHING_LABEL" default="1" filter="integer">
+					<option value="1">JGLOBAL_USE_GLOBAL</option>
+					<option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+				</field>
+				<field name="cache_time" type="number" label="COM_MODULES_FIELD_CACHE_TIME_LABEL" default="300" filter="integer" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>
