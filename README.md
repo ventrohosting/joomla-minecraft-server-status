@@ -1,5 +1,7 @@
 # Minecraft Server Status (Joomla module)
 
+![Server status block](docs/screenshot.png)
+
 Shows whether a Minecraft Java server is online, with players, version and MOTD. For Joomla 4, 5 and 6. Uses the free status API of [VentroHosting](https://ventrohosting.com/tools/minecraft-server-status).
 
 Install the ZIP from the Releases page (System > Install > Extensions), create a module "Minecraft Server Status" and enter the server address. The Joomla module cache is used (default 5 minutes). The credit link is off by default.
