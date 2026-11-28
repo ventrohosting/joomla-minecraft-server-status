@@ -22,6 +22,9 @@
 		<language tag="de-DE">de-DE/mod_ventro_minecraft_status.ini</language>
 		<language tag="de-DE">de-DE/mod_ventro_minecraft_status.sys.ini</language>
 	</languages>
+	<updateservers>
+		<server type="extension" priority="1" name="VentroHosting Minecraft Server Status">https://raw.githubusercontent.com/ventrohosting/joomla-minecraft-server-status/main/update.xml</server>
+	</updateservers>
 	<config>
 		<fields name="params">
 			<fieldset name="basic">
