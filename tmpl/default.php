@@ -9,6 +9,7 @@
 
 \defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Ventrohosting\Module\MinecraftStatus\Site\Helper\StatusHelper;
 
@@ -20,33 +21,45 @@ if ($address === '') {
     return;
 }
 
-$name = trim((string) $params->get('name', '')) ?: $address;
+Factory::getApplication()->getDocument()->getWebAssetManager()->addInlineStyle((string) file_get_contents(__DIR__ . '/status.css'));
+
+$h      = static fn (string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+$name   = trim((string) $params->get('name', '')) ?: $address;
+$online = $status !== null && $status['online'];
+$tag    = Factory::getApplication()->getLanguage()->getTag();
 ?>
-<div class="mod-ventro-mcstatus">
 <?php if ($params->get('badge', 0)) : ?>
-    <img src="<?php echo htmlspecialchars(StatusHelper::BADGE . rawurlencode($address) . '.svg', ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars(Text::sprintf('MOD_VENTRO_MINECRAFT_STATUS_BADGE_ALT', $name), ENT_QUOTES, 'UTF-8'); ?>" loading="lazy" style="max-width:100%;height:auto">
-<?php elseif ($status === null) : ?>
-    <p><strong><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></strong>: <?php echo Text::_('MOD_VENTRO_MINECRAFT_STATUS_UNAVAILABLE'); ?></p>
+    <div class="vmcs-badgewrap"><img class="vmcs-badge" src="<?php echo $h(StatusHelper::BADGE . rawurlencode($address) . '.svg'); ?>" alt="<?php echo $h(Text::sprintf('MOD_VENTRO_MINECRAFT_STATUS_BADGE_ALT', $name)); ?>" loading="lazy"></div>
 <?php else : ?>
-    <p>
-        <span class="badge <?php echo $status['online'] ? 'bg-success' : 'bg-danger'; ?>"><?php echo Text::_($status['online'] ? 'MOD_VENTRO_MINECRAFT_STATUS_ONLINE' : 'MOD_VENTRO_MINECRAFT_STATUS_OFFLINE'); ?></span>
-        <strong><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></strong>
-    </p>
-    <?php if ($status['online']) : ?>
-        <p class="small text-muted">
+    <div class="vmcs <?php echo $online ? 'vmcs--online' : 'vmcs--offline'; ?>">
+        <div class="vmcs-head">
+            <span class="vmcs-dot" aria-hidden="true"></span>
+            <span class="vmcs-name"><?php echo $h($name); ?></span>
+            <?php if ($status !== null) : ?>
+                <span class="vmcs-state"><?php echo Text::_($online ? 'MOD_VENTRO_MINECRAFT_STATUS_ONLINE' : 'MOD_VENTRO_MINECRAFT_STATUS_OFFLINE'); ?></span>
+            <?php endif; ?>
+        </div>
+        <?php if ($status === null) : ?>
+            <p class="vmcs-note"><?php echo Text::_('MOD_VENTRO_MINECRAFT_STATUS_UNAVAILABLE'); ?></p>
+        <?php elseif ($online) : ?>
             <?php if ($status['players'] !== null) : ?>
-                <?php echo Text::sprintf('MOD_VENTRO_MINECRAFT_STATUS_PLAYERS', number_format($status['players']), $status['max'] !== null ? number_format($status['max']) : '?'); ?>
+                <div class="vmcs-players">
+                    <span class="vmcs-count"><b><?php echo $h(StatusHelper::number($status['players'], $tag)); ?></b><?php echo $status['max'] !== null ? ' / ' . $h(StatusHelper::number($status['max'], $tag)) : ''; ?></span>
+                    <span class="vmcs-label"><?php echo Text::_('MOD_VENTRO_MINECRAFT_STATUS_PLAYERS_LABEL'); ?></span>
+                </div>
+                <?php if ($status['percent'] !== null) : ?>
+                    <div class="vmcs-bar" role="presentation"><i style="width:<?php echo (int) $status['percent']; ?>%"></i></div>
+                <?php endif; ?>
             <?php endif; ?>
             <?php if ($status['version'] !== '') : ?>
-                &middot; <?php echo Text::sprintf('MOD_VENTRO_MINECRAFT_STATUS_VERSION', htmlspecialchars($status['version'], ENT_QUOTES, 'UTF-8')); ?>
+                <div class="vmcs-meta"><span class="vmcs-chip"><?php echo Text::sprintf('MOD_VENTRO_MINECRAFT_STATUS_VERSION', $h($status['version'])); ?></span></div>
             <?php endif; ?>
-        </p>
-        <?php if ($params->get('show_motd', 1) && $status['motd'] !== '') : ?>
-            <p class="small" style="font-family:monospace;white-space:pre-wrap"><?php echo htmlspecialchars($status['motd'], ENT_QUOTES, 'UTF-8'); ?></p>
+            <?php if ($params->get('show_motd', 1) && $status['motd'] !== '') : ?>
+                <pre class="vmcs-motd"><?php echo $h($status['motd']); ?></pre>
+            <?php endif; ?>
         <?php endif; ?>
-    <?php endif; ?>
+    </div>
 <?php endif; ?>
 <?php if ($params->get('credit', 0)) : ?>
-    <p class="small"><a href="https://ventrohosting.com/tools/minecraft-server-status" target="_blank" rel="noopener"><?php echo Text::_('MOD_VENTRO_MINECRAFT_STATUS_CREDIT_TEXT'); ?></a></p>
+    <p class="vmcs-note"><a href="https://ventrohosting.com/tools/minecraft-server-status" target="_blank" rel="noopener"><?php echo Text::_('MOD_VENTRO_MINECRAFT_STATUS_CREDIT_TEXT'); ?></a></p>
 <?php endif; ?>
-</div>

@@ -66,12 +66,41 @@ final class StatusHelper
             return null;
         }
 
+        $players = isset($body['players']) && is_numeric($body['players']) ? (int) $body['players'] : null;
+        $max     = isset($body['max']) && is_numeric($body['max']) ? (int) $body['max'] : null;
+        $lines   = [];
+
+        if (isset($body['motdText']) && \is_string($body['motdText'])) {
+            foreach (preg_split('/\R/', $body['motdText']) as $line) {
+                $line = trim($line);
+
+                if ($line !== '') {
+                    $lines[] = $line;
+                }
+            }
+        }
+
         return [
             'online'  => !empty($body['online']),
-            'players' => isset($body['players']) && is_numeric($body['players']) ? (int) $body['players'] : null,
-            'max'     => isset($body['max']) && is_numeric($body['max']) ? (int) $body['max'] : null,
-            'version' => isset($body['version']) && \is_string($body['version']) ? $body['version'] : '',
-            'motd'    => isset($body['motdText']) && \is_string($body['motdText']) ? trim($body['motdText']) : '',
+            'players' => $players,
+            'max'     => $max,
+            'percent' => $players !== null && $max ? min(100, max(0, (int) round($players / $max * 100))) : null,
+            'version' => isset($body['version']) && \is_string($body['version']) ? trim((string) preg_replace('/^Requires\s+/i', '', $body['version'])) : '',
+            'motd'    => implode("\n", $lines),
         ];
+    }
+
+    /** Number with the thousands separator of the given language tag (ext-intl if present). */
+    public static function number(int $number, string $tag = 'en-GB'): string
+    {
+        if (class_exists(\NumberFormatter::class)) {
+            $out = (new \NumberFormatter(str_replace('-', '_', $tag), \NumberFormatter::DECIMAL))->format($number);
+
+            if (\is_string($out)) {
+                return $out;
+            }
+        }
+
+        return number_format($number, 0, '.', ',');
     }
 }
