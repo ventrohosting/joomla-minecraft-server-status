@@ -1,4 +1,4 @@
-# Minecraft Server Status (Joomla module)
+# Ventro Server Status for Minecraft (Joomla module)
 
 ![Server status block](docs/screenshot.png)
 
@@ -11,3 +11,6 @@ The server address is sent to ventrohosting.com ([privacy policy](https://ventro
 ## About
 
 [VentroHosting](https://ventrohosting.com) rents game servers (Minecraft, Valheim, Terraria and more) with a web control panel. The free tools behind this package are at [ventrohosting.com/tools](https://ventrohosting.com/tools).
+
+
+This module is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.

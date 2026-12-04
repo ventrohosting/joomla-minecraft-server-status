@@ -11,8 +11,8 @@ namespace Ventrohosting\Module\MinecraftStatus\Site\Helper;
 
 \defined('_JEXEC') or die;
 
-use Joomla\CMS\Http\HttpFactory;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Http\HttpFactory;
 
 /**
  * Asks the free VentroHosting status API for the status of a Java server (cached by the module cache of Joomla).
@@ -46,12 +46,12 @@ final class StatusHelper
     public static function fetch(string $address): ?array
     {
         try {
-            $response = HttpFactory::getHttp()->get(
+            $response = (new HttpFactory())->getHttp()->get(
                 self::API . '?adresse=' . rawurlencode($address),
                 ['Accept' => 'application/json', 'User-Agent' => 'mod_ventro_minecraft_status/1.0 (' . Uri::root() . ')'],
                 8
             );
-            $body = json_decode((string) $response->body, true);
+            $body = json_decode((string) $response->getBody(), true);
         } catch (\Throwable $e) {
             return null;
         }

@@ -7,7 +7,7 @@
 	<license>GNU General Public License version 2 or later</license>
 	<authorEmail>info@ventrohosting.com</authorEmail>
 	<authorUrl>https://ventrohosting.com</authorUrl>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<description>MOD_VENTRO_MINECRAFT_STATUS_XML_DESCRIPTION</description>
 	<namespace path="src">Ventrohosting\Module\MinecraftStatus</namespace>
 	<files>
